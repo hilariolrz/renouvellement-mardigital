@@ -1,0 +1,32 @@
+{
+    "formations": [
+        {
+            "id": "1",
+            "titre": "Formation Photoshop Expert",
+            "description": "Maîtrisez Photoshop de A à Z, des bases aux techniques professionnelles",
+            "prix": "150 000 FCFA",
+            "image": "formation-ps.jpg",
+            "modules": [
+                "Interface et outils essentiels",
+                "Calques et masques",
+                "Retouche photo professionnelle",
+                "Création d'affiches et flyers",
+                "Export et prépresse"
+            ]
+        },
+        {
+            "id": "2",
+            "titre": "Montage Vidéo Premium",
+            "description": "Devenez expert en montage vidéo avec Premiere Pro et DaVinci Resolve",
+            "prix": "200 000 FCFA",
+            "image": "formation-video.jpg",
+            "modules": [
+                "Fondamentaux du montage",
+                "Premiere Pro maîtrise",
+                "DaVinci Resolve étalonnage",
+                "Effets spéciaux et transitions",
+                "Export pour les réseaux sociaux"
+            ]
+        }
+    ]
+}

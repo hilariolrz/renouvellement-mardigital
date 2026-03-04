@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARDIGITAL AGENCE - Formations</title>
+    <link rel="icon" href="Fr/SITE-LOGO.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="Fr/LOGO2.png" alt="MARDIGITAL Logo" class="logo-img">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#formations">Formations</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+                <button class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>MARDIGITAL ACADEMY</h1>
+                <p>Formations professionnelles en design, vidéo et communication</p>
+                <div class="hero-btns">
+                    <a href="#formations" class="btn">Voir nos formations</a>
+                    <a href="#contact" class="btn btn-outline">Contactez-nous</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section class="formations" id="formations">
+        <div class="container">
+            <div class="section-header">
+                <h2>NOS FORMATIONS</h2>
+                <p>Des programmes complets pour maîtriser les outils créatifs</p>
+            </div>
+            <div id="formations-list" class="formations-grid">
+                <!-- Les formations seront chargées ici -->
+                <div class="loading">Chargement des formations...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>À PROPOS</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>MARDIGITAL ACADEMY</h3>
+                    <p>Centre de formation professionnelle spécialisé dans les métiers du design et de la communication digitale.</p>
+                    <p>Nos formateurs sont des experts en activité qui partagent leur savoir-faire et leur expérience du terrain.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Formations dispensées</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">200+</span>
+                        <span class="stat-label">Apprenants formés</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>CONTACT</h2>
+                <p>Inscrivez-vous ou demandez des informations</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>MARDIGITAL AGENCE</h3>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+228 70408432 / 97286829</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>mardigitalagence@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Togo</p>
+                    </div>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <input type="text" placeholder="Votre nom" required>
+                    <input type="email" placeholder="Votre email" required>
+                    <input type="tel" placeholder="Votre téléphone">
+                    <textarea placeholder="Votre message" rows="5"></textarea>
+                    <button type="submit" class="btn">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MARDIGITAL ACADEMY - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
