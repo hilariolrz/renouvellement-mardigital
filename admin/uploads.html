@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des fichiers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            color: #0A2463;
+        }
+
+        .upload-area {
+            background: white;
+            border: 3px dashed #3E92CC;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: #f0f7ff;
+            border-color: #0A2463;
+        }
+
+        .upload-area i {
+            font-size: 4rem;
+            color: #3E92CC;
+            margin-bottom: 20px;
+        }
+
+        .upload-area h3 {
+            color: #0A2463;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #666;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .preview-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .preview-section h3 {
+            color: #0A2463;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .progress-bar.active {
+            display: block;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #28a745;
+            width: 0%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .file-card.image {
+            cursor: pointer;
+        }
+
+        .file-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .file-icon {
+            font-size: 3rem;
+            text-align: center;
+            color: #3E92CC;
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .file-size {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .file-actions button {
+            flex: 1;
+            padding: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .btn-copy {
+            background: #3E92CC;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #0A2463;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            padding: 20px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .copy-url {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .copy-url input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #0A2463;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Gestion des médias</h2>
+        </div>
+
+        <!-- Zone d'upload -->
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Cliquez pour uploader des images</h3>
+            <p>PNG, JPG, JPEG - Max 5MB</p>
+            <input type="file" id="fileInput" class="file-input" multiple accept="image/*" onchange="handleFiles(this.files)">
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill">0%</div>
+        </div>
+
+        <!-- Catégories -->
+        <div class="categories">
+            <button class="category-btn active" onclick="filterFiles('all')">Tous</button>
+            <button class="category-btn" onclick="filterFiles('formations')">Formations</button>
+            <button class="category-btn" onclick="filterFiles('portfolio')">Portfolio</button>
+            <button class="category-btn" onclick="filterFiles('team')">Équipe</button>
+        </div>
+
+        <!-- Prévisualisation -->
+        <div class="preview-section">
+            <h3>Fichiers uploadés</h3>
+            <div id="filesGrid" class="files-grid">
+                <!-- Les fichiers seront affichés ici -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de prévisualisation -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <div class="copy-url">
+                <input type="text" id="imageUrl" readonly>
+                <button class="btn-copy" onclick="copyUrl()">Copier l'URL</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let files = [];
+
+        // Charger les fichiers depuis le localStorage
+        function loadFiles() {
+            const saved = localStorage.getItem('mardigital_files');
+            if (saved) {
+                files = JSON.parse(saved);
+            } else {
+                // Fichiers par défaut
+                files = [
+                    { name: 'FORMATION.jpg', size: 245760, type: 'image/jpeg', url: 'Fr/FORMATION.jpg', category: 'formations' },
+                    { name: 'FORMATION3.jpg', size: 312320, type: 'image/jpeg', url: 'Fr/FORMATION3.jpg', category: 'formations' },
+                    { name: 'PROFIL2.jpg', size: 189440, type: 'image/jpeg', url: 'Fr/PROFIL2.jpg', category: 'team' },
+                    { name: '4.jpg', size: 425984, type: 'image/jpeg', url: 'Fr/4.jpg', category: 'portfolio' }
+                ];
+            }
+            displayFiles(files);
+        }
+
+        // Afficher les fichiers
+        function displayFiles(filesToShow) {
+            const grid = document.getElementById('filesGrid');
+            
+            if (filesToShow.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 50px;">Aucun fichier</div>';
+                return;
+            }
+
+            grid.innerHTML = filesToShow.map(file => `
+                <div class="file-card ${file.type.startsWith('image/') ? 'image' : ''}" onclick="previewFile('${file.url}')">
+                    ${file.type.startsWith('image/') 
+                        ? `<img src="../${file.url}" alt="${file.name}" class="file-preview">`
+                        : `<div class="file-icon"><i class="fas fa-file-image"></i></div>`
+                    }
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-size">${(file.size / 1024).toFixed(1)} KB</div>
+                    <div class="file-actions">
+                        <button class="btn-copy" onclick="event.stopPropagation(); copyFileName('${file.url}')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="btn-delete" onclick="event.stopPropagation(); deleteFile('${file.name}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gérer l'upload de fichiers
+        function handleFiles(filesList) {
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            
+            progressBar.classList.add('active');
+            
+            Array.from(filesList).forEach((file, index) => {
+                if (!file.type.startsWith('image/')) {
+                    alert('Seules les images sont acceptées');
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Fichier trop volumineux (max 5MB)');
+                    return;
+                }
+
+                // Simuler l'upload
+                const progress = ((index + 1) / filesList.length) * 100;
+                progressFill.style.width = progress + '%';
+                progressFill.textContent = Math.round(progress) + '%';
+
+                // Créer l'objet fichier
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newFile = {
+                        name: file.name,
+                        size: file.size,
+                        type: file.type,
+                        url: 'uploads/' + file.name,
+                        category: 'formations'
+                    };
+                    
+                    files.push(newFile);
+                    localStorage.setItem('mardigital_files', JSON.stringify(files));
+                    displayFiles(files);
+                    
+                    // Ici vous devriez réellement uploader le fichier
+                    // Pour l'instant on simule juste
+                };
+                reader.readAsDataURL(file);
+            });
+
+            setTimeout(() => {
+                progressBar.classList.remove('active');
+            }, 2000);
+        }
+
+        // Filtrer les fichiers
+        function filterFiles(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                displayFiles(files);
+            } else {
+                const filtered = files.filter(f => f.category === category);
+                displayFiles(filtered);
+            }
+        }
+
+        // Prévisualiser une image
+        function previewFile(url) {
+            document.getElementById('modalImage').src = '../' + url;
+            document.getElementById('imageUrl').value = url;
+            document.getElementById('previewModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('previewModal').classList.remove('active');
+        }
+
+        // Copier l'URL
+        function copyFileName(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('URL copiée : ' + url);
+            });
+        }
+
+        function copyUrl() {
+            const url = document.getElementById('imageUrl');
+            url.select();
+            document.execCommand('copy');
+            alert('URL copiée !');
+        }
+
+        // Supprimer un fichier
+        function deleteFile(fileName) {
+            if (confirm('Supprimer ce fichier ?')) {
+                files = files.filter(f => f.name !== fileName);
+                localStorage.setItem('mardigital_files', JSON.stringify(files));
+                displayFiles(files);
+            }
+        }
+
+        // Initialisation
+        loadFiles();
+    </script>
+</body>
+</html>

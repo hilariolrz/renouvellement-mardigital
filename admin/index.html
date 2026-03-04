@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - MARDIGITAL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0A2463, #3E92CC);
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box h2 {
+            color: #0A2463;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .login-box input:focus {
+            border-color: #3E92CC;
+            outline: none;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background: #0A2463;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #3E92CC;
+            transform: translateY(-2px);
+        }
+
+        .dashboard {
+            display: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: #0A2463;
+            color: white;
+            padding: 30px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-logo img {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-logo h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 15px 30px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu li:hover,
+        .sidebar-menu li.active {
+            background: rgba(62, 146, 204, 0.2);
+            border-left-color: #3E92CC;
+        }
+
+        .sidebar-menu li i {
+            margin-right: 15px;
+            width: 20px;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .header h1 {
+            color: #0A2463;
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info span {
+            color: #666;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(62, 146, 204, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon i {
+            font-size: 2rem;
+            color: #3E92CC;
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .card .number {
+            color: #0A2463;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .recent-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: #0A2463;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            text-align: left;
+            padding: 15px;
+            background: #f8f9fa;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #3E92CC;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: #0A2463;
+        }
+
+        .action-btn.delete {
+            color: #dc3545;
+        }
+
+        .iframe-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: calc(100vh - 200px);
+            border: none;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+            }
+            .sidebar-menu li span {
+                display: none;
+            }
+            .main-content {
+                margin-left: 80px;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div class="login-container" id="loginForm">
+        <div class="login-box">
+            <h2>MARDIGITAL ADMIN</h2>
+            <input type="password" id="password" placeholder="Mot de passe" onkeypress="if(event.key==='Enter') checkLogin()">
+            <button onclick="checkLogin()">Se connecter</button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../Fr/LOGO2.png" alt="Logo">
+                <h3>Espace Admin</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" onclick="loadPage('dashboard')">
+                    <i class="fas fa-home"></i> <span>Dashboard</span>
+                </li>
+                <li onclick="loadPage('formations')">
+                    <i class="fas fa-graduation-cap"></i> <span>Formations</span>
+                </li>
+                <li onclick="loadPage('categories')">
+                    <i class="fas fa-tags"></i> <span>Catégories</span>
+                </li>
+                <li onclick="loadPage('inscriptions')">
+                    <i class="fas fa-users"></i> <span>Inscriptions</span>
+                </li>
+                <li onclick="loadPage('uploads')">
+                    <i class="fas fa-cloud-upload-alt"></i> <span>Uploads</span>
+                </li>
+                <li onclick="loadPage('settings')">
+                    <i class="fas fa-cog"></i> <span>Paramètres</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1 id="pageTitle">Tableau de bord</h1>
+                <div class="user-info">
+                    <span>Administrateur</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </div>
+
+            <div id="contentArea">
+                <!-- Dashboard Content -->
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Formations</h3>
+                        <div class="number" id="totalFormations">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Inscriptions</h3>
+                        <div class="number" id="totalInscriptions">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h3>Médias</h3>
+                        <div class="number" id="totalMedias">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Vues</h3>
+                        <div class="number" id="totalVues">1250</div>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <h2 class="section-title">Inscriptions récentes</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Formation</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentInscriptions">
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Aucune inscription</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mot de passe (changez-le !)
+        const ADMIN_PASSWORD = "mardigital2025";
+
+        function checkLogin() {
+            const password = document.getElementById('password').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                loadDashboardData();
+            } else {
+                alert('Mot de passe incorrect');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginForm').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('password').value = '';
+        }
+
+        function loadPage(page) {
+            // Mettre à jour l'onglet actif
+            document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+            event.target.closest('li').classList.add('active');
+
+            const titles = {
+                'dashboard': 'Tableau de bord',
+                'formations': 'Gestion des formations',
+                'categories': 'Catégories',
+                'inscriptions': 'Inscriptions',
+                'uploads': 'Upload de fichiers',
+                'settings': 'Paramètres'
+            };
+            
+            document.getElementById('pageTitle').textContent = titles[page];
+
+            if (page === 'dashboard') {
+                loadDashboardData();
+            } else {
+                // Charger les autres pages dans un iframe
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="iframe-container">
+                        <iframe src="${page}.html"></iframe>
+                    </div>
+                `;
+            }
+        }
+
+        function loadDashboardData() {
+            // Compter les formations
+            const formations = JSON.parse(localStorage.getItem('mardigital_formations') || '[]');
+            document.getElementById('totalFormations').textContent = formations.length;
+
+            // Compter les inscriptions
+            const inscriptions = JSON.parse(localStorage.getItem('mardigital_inscriptions') || '[]');
+            document.getElementById('totalInscriptions').textContent = inscriptions.length;
+
+            // Compter les médias (simulé)
+            document.getElementById('totalMedias').textContent = '15';
+
+            // Afficher les dernières inscriptions
+            const tbody = document.getElementById('recentInscriptions');
+            if (inscriptions.length > 0) {
+                tbody.innerHTML = inscriptions.slice(-5).reverse().map(ins => `
+                    <tr>
+                        <td>${ins.nom}</td>
+                        <td>${ins.formation}</td>
+                        <td>${ins.date}</td>
+                        <td><span class="badge success">Nouveau</span></td>
+                        <td>
+                            <button class="action-btn" onclick="viewInscription('${ins.id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteInscription('${ins.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function viewInscription(id) {
+            alert('Fonctionnalité à venir : Détails de l\'inscription');
+        }
+
+        function deleteInscription(id) {
+            if (confirm('Supprimer cette inscription ?')) {
+                alert('Inscription supprimée');
+            }
+        }
+
+        // Vérifier si déjà connecté
+        if (localStorage.getItem('admin_logged') === 'true') {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadDashboardData();
+        }
+    </script>
+</body>
+</html>
